@@ -112,9 +112,11 @@ node bin/video-forge.mjs verify my-video/out/video.mp4
 
 把仓库克隆到任意目录，读 `SKILL.md`，然后按里面的工作流做。
 
-### 复制给别的 agent 的一句话
+### 给其他 agent 的完整投递文本（介绍 + 指令）
 
-> 使用 video-forge 技能：先运行 `npx -y github:smilixgit/video-forge#main install` 安装到本机 agent skills 目录并重启，然后读取 `video-forge` 的 `SKILL.md`，执行 `node bin/video-forge.mjs init work`，只改 `work/src/Video.tsx`，再依次运行 `still`、`render`、`verify`。
+> video-forge 是一个给 agent 用的 60 秒竖屏数据视频技能。它用 Remotion 模板 + CLI，把“选题 + 数据 + 脚本”变成 1080×1920、30fps、H.264+AAC 的成片；视觉是暖纸、衬线、黑红、网格、颗粒的印刷特刊风，带字幕、数字动画和整页来源。适合数据解读、榜单、年度盘点、AI 前沿周报；不适合真人出镜、Vlog、大量实拍或没有可验证数字的题。当前模板是 AI Frontier 示例，需要改 `work/src/Video.tsx`；完全配置驱动还没做完，也没有内置 TTS。
+>
+> 使用 video-forge 技能：如果技能未出现在你的 skills 列表，先运行 `npx -y github:smilixgit/video-forge#main install` 安装到本机 agent skills 目录并重启；出现后读取 `video-forge` 的 `SKILL.md`，进入该 skill 目录，执行 `node bin/video-forge.mjs init work`，只改 `work/src/Video.tsx`，再依次运行 `still`、`render`、`verify`。
 
 最小契约：
 
