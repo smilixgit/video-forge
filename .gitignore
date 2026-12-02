@@ -1,0 +1,7 @@
+node_modules/
+out/
+.tmp/
+*.mp4
+verify-*.png
+.DS_Store
+.private/

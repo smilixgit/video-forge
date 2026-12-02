@@ -1,0 +1,40 @@
+{
+  "name": "video-forge",
+  "version": "0.1.0",
+  "description": "A portable Remotion skill for 60-second vertical editorial data videos.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smilixgit/video-forge.git"
+  },
+  "bin": {
+    "video-forge": "bin/video-forge.mjs"
+  },
+  "files": [
+    "bin",
+    "template",
+    "schema",
+    "SKILL.md",
+    "README.md",
+    "PACKAGING.md",
+    "NOTICE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "init": "node bin/video-forge.mjs init",
+    "verify": "node bin/video-forge.mjs verify"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "remotion",
+    "video",
+    "skill",
+    "agent",
+    "data-video",
+    "vertical-video"
+  ]
+}
