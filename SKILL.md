@@ -10,6 +10,18 @@ description: 用 Remotion 模板把“编辑设计/印刷特刊”风格的竖�
 
 仓库：<https://github.com/smilixgit/video-forge>
 
+## 安装即自动发现
+
+一条命令装到本机所有已支持的 agent skills 目录：
+
+```bash
+npx -y github:smilixgit/video-forge install
+```
+
+支持路径：`~/.agents/skills`、`~/.dsh/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.workbuddy-ai/skills`、`~/.workbuddy/skills`。
+
+装完重启 agent 应用/会话；它扫描 skills 目录后会看到 `video-forge`。先用 `install --dry-run` 可以只看目标路径。
+
 ## Agent 入口
 
 如果你是一个 agent，按这个顺序做：

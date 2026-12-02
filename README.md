@@ -38,7 +38,44 @@
 
 ---
 
-## 快速开始
+## 安装即自动发现
+
+一条命令装到本机所有已支持的 agent skills 目录：
+
+```bash
+npx -y github:smilixgit/video-forge install
+```
+
+会自动探测并安装到：
+
+- `~/.agents/skills/video-forge`（通用 Agent Skills）
+- `~/.dsh/skills/video-forge`（DSH）
+- `~/.claude/skills/video-forge`（Claude Code）
+- `~/.codex/skills/video-forge`（Codex）
+- `~/.workbuddy-ai/skills/video-forge`（WorkBuddy）
+- `~/.workbuddy/skills/video-forge`（旧 WorkBuddy，如果存在）
+
+装完重启 agent 应用/会话，它会扫描 skills 目录并发现 `video-forge`。
+
+先看会装到哪：
+
+```bash
+npx -y github:smilixgit/video-forge install --dry-run
+```
+
+只装到自定义目录：
+
+```bash
+npx -y github:smilixgit/video-forge install --target=/path/to/skills
+```
+
+已经装过时默认跳过；要覆盖：
+
+```bash
+npx -y github:smilixgit/video-forge install --force
+```
+
+## 手动快速开始
 
 环境：
 

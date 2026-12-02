@@ -188,6 +188,67 @@ function preview() {
   run(process.execPath, [remotionCli(dir), 'studio', 'src/index.ts'], { cwd: dir });
 }
 
+function installTargets() {
+  const home = os.homedir();
+  return [
+    ['Agent Skills', path.join(home, '.agents', 'skills')],
+    ['DSH', path.join(home, '.dsh', 'skills')],
+    ['Claude Code', path.join(home, '.claude', 'skills')],
+    ['Codex', path.join(home, '.codex', 'skills')],
+    ['WorkBuddy', path.join(home, '.workbuddy-ai', 'skills')],
+    ['WorkBuddy legacy', path.join(home, '.workbuddy', 'skills')],
+  ].filter(([, dir]) => exists(path.dirname(dir)));
+}
+
+function copySkill(dst) {
+  const skip = new Set(['.git', 'node_modules', 'out', '.tmp', '.private']);
+  fs.cpSync(PKG_ROOT, dst, {
+    recursive: true,
+    filter: (src) => {
+      const base = path.basename(src);
+      if (skip.has(base)) return false;
+      if (base.startsWith('verify-') && base.endsWith('.png')) return false;
+      return true;
+    },
+  });
+}
+
+function install() {
+  const dry = args.includes('--dry-run');
+  const force = args.includes('--force');
+  const custom = flag('target');
+  const targets = custom
+    ? [['custom', path.join(path.resolve(custom), 'video-forge')]]
+    : installTargets().map(([name, dir]) => [name, path.join(dir, 'video-forge')]);
+
+  if (targets.length === 0) {
+    fail('no supported agent skill directory found; use --target <dir> or copy this repo manually');
+  }
+
+  log(`package: ${PKG_ROOT}`);
+  for (const [name, target] of targets) {
+    const existsAlready = exists(target);
+    if (existsAlready && !force) {
+      log(`${name}: exists, skip (use --force to replace)`);
+      continue;
+    }
+    if (dry) {
+      log(`${name}: would install -> ${target}`);
+      continue;
+    }
+    if (existsAlready) {
+      const backup = `${target}.bak-${Date.now()}`;
+      fs.renameSync(target, backup);
+      log(`${name}: old copy moved to ${backup}`);
+    }
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    copySkill(target);
+    log(`${name}: installed -> ${target}`);
+  }
+  log('done. Restart the agent app/session so it rescans skills.');
+  log('then ask: "use the video-forge skill to make a 60s vertical data video"');
+}
+
 function help() {
   console.log(`
 video-forge — portable editorial video template (Remotion)
@@ -197,6 +258,8 @@ video-forge — portable editorial video template (Remotion)
   still <dir> [--frame=120]   render one PNG for quick layout checks
   verify <file>               ffprobe checks + 3 still frames
   preview <dir>               open Remotion Studio
+  install [--dry-run] [--force] [--target=dir]
+                              install this skill into detected agent skill dirs
   help
 
 Env:
@@ -216,5 +279,6 @@ switch (cmd) {
   case 'still': still(); break;
   case 'verify': verify(); break;
   case 'preview': preview(); break;
+  case 'install': install(); break;
   default: help();
 }
