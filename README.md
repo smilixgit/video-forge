@@ -114,7 +114,7 @@ node bin/video-forge.mjs verify my-video/out/video.mp4
 
 ### 复制给别的 agent 的一句话
 
-> 使用 video-forge 技能：先 `git clone https://github.com/smilixgit/video-forge.git`，读根目录 `SKILL.md`，执行 `node bin/video-forge.mjs init work`，只改 `work/src/Video.tsx`，再依次运行 `still`、`render`、`verify`。
+> 使用 video-forge 技能：先运行 `npx -y github:smilixgit/video-forge#main install` 安装到本机 agent skills 目录并重启，然后读取 `video-forge` 的 `SKILL.md`，执行 `node bin/video-forge.mjs init work`，只改 `work/src/Video.tsx`，再依次运行 `still`、`render`、`verify`。
 
 最小契约：
 
