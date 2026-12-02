@@ -75,6 +75,10 @@ node bin/video-forge.mjs verify my-video/out/video.mp4
 
 把仓库克隆到任意目录，读 `SKILL.md`，然后按里面的工作流做。
 
+### 复制给别的 agent 的一句话
+
+> 使用 video-forge 技能：先 `git clone https://github.com/smilixgit/video-forge.git`，读根目录 `SKILL.md`，执行 `node bin/video-forge.mjs init work`，只改 `work/src/Video.tsx`，再依次运行 `still`、`render`、`verify`。
+
 最小契约：
 
 ```text
