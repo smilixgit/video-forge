@@ -43,7 +43,7 @@
 一条命令装到本机所有已支持的 agent skills 目录：
 
 ```bash
-npx -y github:smilixgit/video-forge install
+npx -y github:smilixgit/video-forge#main install
 ```
 
 会自动探测并安装到：
@@ -60,19 +60,19 @@ npx -y github:smilixgit/video-forge install
 先看会装到哪：
 
 ```bash
-npx -y github:smilixgit/video-forge install --dry-run
+npx -y github:smilixgit/video-forge#main install --dry-run
 ```
 
 只装到自定义目录：
 
 ```bash
-npx -y github:smilixgit/video-forge install --target=/path/to/skills
+npx -y github:smilixgit/video-forge#main install --target=/path/to/skills
 ```
 
 已经装过时默认跳过；要覆盖：
 
 ```bash
-npx -y github:smilixgit/video-forge install --force
+npx -y github:smilixgit/video-forge#main install --force
 ```
 
 ## 手动快速开始

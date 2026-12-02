@@ -15,7 +15,7 @@ description: 用 Remotion 模板把“编辑设计/印刷特刊”风格的竖�
 一条命令装到本机所有已支持的 agent skills 目录：
 
 ```bash
-npx -y github:smilixgit/video-forge install
+npx -y github:smilixgit/video-forge#main install
 ```
 
 支持路径：`~/.agents/skills`、`~/.dsh/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.workbuddy-ai/skills`、`~/.workbuddy/skills`。
